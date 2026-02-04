@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>My Portfolio</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link rel="icon" href="image.png">
+
+<style>
+/* RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* SCROLL */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: system-ui, sans-serif;
+  background: #000;
+  color: white;
+  overflow-y: scroll;
+
+  scroll-snap-type: y mandatory;
+
+
+}
+
+section {
+  min-height: 80vh;   /* was 100vh */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 90px;      /* was 40px */
+   scroll-snap-align: start;
+}
+
+/* HERO */
+.hero {
+  background: radial-gradient(circle at top, #1a0128e8, #08032ee8);
+}
+
+.hero h1 {
+  font-size: clamp(3rem, 8vw, 5rem);
+  letter-spacing: 4px;
+  text-shadow: 0 0 25px #38bdf8;
+  animation: float 4s ease-in-out infinite;
+}
+
+.hero p {
+  color: #9ca3af;
+  margin-top: 15px;
+  font-size: 1.2rem;
+}
+
+/* DOWN ARROW */
+.down {
+  margin-top: 60px;
+  font-size: 3rem;
+  text-decoration: none;
+  color: #38bdf8;
+  animation: bounce 2s infinite;
+}
+
+/* CONTENT */
+.container {
+  max-width: 900px;
+}
+
+h2 {
+  font-size: 2.5rem;
+  margin-bottom: 20px;
+  color: #38bdf8;
+}
+
+p {
+  color: #cbd5f5;
+  line-height: 1.6;
+}
+
+/* PROJECTS */
+.projects {
+  display: grid;
+  gap: 25px;
+  margin-top: 30px;
+  grid-template-columns: repeat(auto-fit, minmax(250px,1fr));
+}
+
+.card {
+  background: rgba(255, 255, 255, 0.05); /* Semi-transparent */
+  backdrop-filter: blur(12px);           /* The "Frosted" effect */
+  border: 1px solid rgba(56, 189, 248, 0.2); 
+  border-radius: 20px;
+  padding: 30px;
+  transition: all 0.4s ease;
+}
+
+.card:hover {
+  background: rgba(56, 189, 248, 0.1);
+  border: 1px solid #38bdf8;
+  box-shadow: 0 0 30px rgba(56, 189, 248, 0.3);
+}
+
+/* ANIMATIONS */
+@keyframes float {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-14px); }
+  100% { transform: translateY(0); }
+}
+
+@keyframes bounce {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(10px); }
+}
+
+/* FOOTER */
+footer {
+  color: #9ca3af;
+  font-size: .9rem;
+  
+  padding: 10px;
+
+
+}.info-list {
+  list-style: none;
+  padding: 0;
+  margin-top: 30px;
+  max-width: 500px;
+}
+
+.info-list li {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  margin: 16px 0;
+  font-size: 1.15rem;
+  line-height: 1.6;
+}
+
+.info-list strong {
+  color: #c084fc;
+  font-weight: 600;
+  min-width: 150px;
+  flex-shrink: 0;
+}
+@media (max-width: 500px) {
+  .info-list li {
+    flex-direction: column;
+  }
+
+  .info-list strong {
+    min-width: auto;
+  }
+}
+
+.card a {
+  display: inline-block;
+  margin-top: 15px;
+  color: #38bdf8;
+  text-decoration: none;
+  font-weight: bold;
+  border: 1px solid #38bdf8;
+  padding: 8px 16px;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+}
+
+.card a:hover {
+  background: #38bdf8;
+  color: #000;
+  box-shadow: 0 0 15px #38bdf8;
+}
+.brand-header {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 40px;
+  background: rgba(0, 0, 0, 0.8); /* Semi-transparent black */
+  backdrop-filter: blur(10px);    /* Modern blur effect */
+  border-bottom: 1px solid rgba(56, 189, 248, 0.2);
+  z-index: 1000;
+}
+
+.brand-header .logo {
+  font-weight: bold;
+  letter-spacing: 2px;
+  color: #38bdf8;
+  font-size: 1.5rem;
+  text-shadow: 0 0 10px #38bdf8;
+}
+
+.brand-header a {
+  color: white;
+  text-decoration: none;
+  margin-left: 20px;
+  font-size: 0.9rem;
+  transition: 0.3s;
+}
+
+.brand-header a:hover {
+  color: #38bdf8;
+}
+.skills-container {
+  display: flex;
+  flex-wrap: wrap; /* This lets tags move to the next line on mobile */
+  gap: 15px;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+.skill-tag {
+  background: rgba(56, 189, 248, 0.1); /* Very faint blue */
+  color: #38bdf8;
+  border: 1px solid #38bdf8;
+  padding: 10px 20px;
+  border-radius: 50px; /* Makes them rounded pills */
+  font-weight: bold;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  cursor: default;
+}
+
+.skill-tag:hover {
+  background: #38bdf8;
+  color: #000;
+  box-shadow: 0 0 20px rgba(56, 189, 248, 0.5);
+  transform: translateY(-3px);
+}
+.watermark {
+  position: absolute;
+  top: 10%;
+  font-size: 12vw;
+  font-weight: 900;
+  color: rgba(56, 189, 248, 0.03); /* Very faint blue */
+  z-index: -1;
+  user-select: none;
+  letter-spacing: 20px;
+}
+
+.brand-tag {
+  color: #38bdf8;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: 0.9rem;
+  margin-bottom: 10px;
+}
+/* The Pulse Animation */
+@keyframes pulse {
+  0% { transform: scale(1); opacity: 0.5; }
+  50% { transform: scale(1.2); opacity: 1; text-shadow: 0 0 15px #38bdf8; }
+  100% { transform: scale(1); opacity: 0.5; }
+}
+
+.down {
+  display: inline-block;
+  animation: pulse 2s infinite ease-in-out;
+  transition: 0.3s;
+}
+
+.down:hover {
+  animation: none; /* Stops pulsing when you hover so it's easier to click */
+  transform: scale(1.3);
+  opacity: 1;
+}
+/* 1. The 'hidden' state for all sections */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: all 0.9s ease-out; /* Smooth slide speed */
+}
+
+/* 2. The 'visible' state triggered by JavaScript */
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+/* The Floating Movement */
+@keyframes floating {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-15px); }
+  100% { transform: translateY(0px); }
+}
+
+/* Apply to the containers */
+.floating-box {
+  animation: floating 4s ease-in-out infinite;
+}
+
+/* Optional: Add a 'Glass' look to make it look like it's floating */
+.container {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(56, 189, 248, 0.2);
+  border-radius: 20px;
+  padding: 40px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+}
+.logo {
+  display: flex;
+  align-items: center; /* Vertically centers the logo and text */
+  gap: 10px;           /* Adds space between the image and ZELA */
+  font-weight: bold;
+  letter-spacing: 2px;
+  color: #38bdf8;
+  font-size: 1.5rem;
+  text-shadow: 0 0 10px #38bdf8;
+}
+
+.nav-icon {
+  height: 49px;        /* Increased from 30px to 50px */
+  width: auto;         /* Maintains aspect ratio */
+  display: block;      /* Ensures it takes up its own space */
+  object-fit: contain; /* Prevents the image from being cropped */
+  
+  /* This makes the small logo pop */
+  filter: drop-shadow(0 0 8px rgba(56, 189, 248, 0.8)); 
+  
+  transition: transform 0.3s ease;
+}
+
+.back-to-top {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  background: #38bdf8;
+  color: #000;
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  font-weight: bold;
+  box-shadow: 0 0 15px #38bdf8;
+  z-index: 1000;
+  transition: 0.3s;
+}
+
+.back-to-top:hover {
+  transform: scale(1.1);
+  background: white;
+}
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(34, 197, 94, 0.1); /* Greenish tint */
+  color: #4ade80;
+  padding: 5px 15px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  margin-bottom: 20px;
+  border: 1px solid rgba(74, 222, 128, 0.3);
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  background: #4ade80;
+  border-radius: 50%;
+  animation: blink 1.5s infinite;
+}
+
+@keyframes blink {
+  0% { opacity: 1; }
+  50% { opacity: 0.3; }
+  100% { opacity: 1; }
+}
+</style>
+</head>
+
+<body>
+<nav class="brand-header">
+  <div class="logo">
+    <img src="image.png" alt="Logo" class="nav-icon"> 
+    ZELA
+  </div>
+  <div class="links">
+    <a href="#" class="back-to-top">↑</a>
+    
+    
+    
+  </div>
+</nav>
+<!-- SCREEN 1 -->
+<section class="hero">
+  <div class="watermark">PORTFOLIO</div>
+  <h1>SAKURA SAI</h1>
+  <div class="status-badge">
+  <span class="dot"></span> Available for Projects
+</div> 
+<p> contact : jexa.query@gmail.com</p>
+  <p class="brand-tag">The developer of tech brand ZELA</p>
+  <p>HTML Specialist • Web Developer • Windows User</p>
+  <a href="#about" class="down">↓</a>
+</section>
+<!-- SCREEN 2 -->
+<section id="about">
+<div class="container floating-box"> <h2>About Me</h2>
+   
+   <ul class="info-list">
+  <li><strong>Name:</strong>             SakuraSai (web name)</li>
+  <li><strong>Date of Birth:</strong>          26-09-2009</li>
+  <li><strong>Age:</strong>         16 years old</li>
+  <li><strong>Gender:</strong>          Female</li>
+  <li><strong>Email:</strong>         jexa.query@gmail.com</li>
+  <li><strong>Role:</strong>        Web Developer</li>
+  <li><strong>Location:</strong>      prefer not to say</li>
+</ul>
+
+  </div>
+
+</section>
+
+<!-- SCREEN 3 -->
+<section>
+ <div class="container floating-box"> <h2>PROJECTS</h2>
+
+    <div class="projects">
+
+      <div class="card">
+        <h3>CMMS WEBSITE </h3>
+        <p>GitHub Pages hosted project.</p>
+        <a href="https://sakura-sai.github.io/jexa/">View →</a>
+      </div>
+
+      <div class="card">
+        <h3>Future Project</h3>
+        <p>Coming soon.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SCREEN 4 -->
+
+<section id="skills">
+ <div class="container floating-box"> <h2>TECHNICAL SKILLS</h2>
+  
+    <div class="skills-container">
+      <span class="skill-tag">HTML5</span>
+      <span class="skill-tag">CSS3</span>
+      <span class="skill-tag">JavaScript</span>
+      <span class="skill-tag">GitHub</span>
+      <span class="skill-tag">UI Design</span>
+      <span class="skill-tag">Windows Dev</span>
+    </div>
+  </div>
+</section>
+
+
+<!-- FOOTER -->
+<section>
+  <footer>
+    © 2026 sakura-sai
+  </footer>
+</section>
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('active');
+      }
+    });
+  }, { threshold: 0.1 }); // Starts when 10% of the element is visible
+
+  // Tell the observer to watch everything with the 'reveal' class
+  document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+</script>
+</body>
+</html>
